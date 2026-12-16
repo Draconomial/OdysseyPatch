@@ -8,7 +8,9 @@
 		<li>1.6</li>
 		<li>1.7</li>
 	</supportedVersions>
-	<description><![CDATA[This mod makes a handful of small tweaks to the Odyssey DLC that are intended to make the game a bit more enjoyable without changing the gameplay too much. Bug fixes have a separate section in mod settings. Optional features start disabled for new installations. Existing preferences are preserved.
+	<description><![CDATA[Fixes and optional tweaks for RimWorld: Odyssey. Requires Odyssey and Harmony. Supports RimWorld 1.6 and 1.7.
+
+On a fresh install, bug fixes are enabled and all optional features are off. Open Options → Mod Options → 1trickPwnyta's Odyssey Patch to enable the features you want. Existing preferences are preserved. Use Disable all optional changes to turn off the extras without changing your bug-fix settings. Restart the game after changing options marked as requiring a restart.
 
 <size=18px><color=#5aa9d6>Space travel</color></size>
   &#8226; Gravship takeoff/landing cutscenes can be skipped by pressing Enter.
@@ -16,14 +18,14 @@
   &#8226; While selected, build radii for gravship components is displayed separately instead of merged with other components.
   &#8226; In addition to substructure capacity used, inspect pane for grav engine now also shows how much capacity remains.
   &#8226; The radius for a gravship shield generator is shown while placing it, even when hovering over an invalid location.
-  &#8226; Pawns can grab food, medicine, and drugs from a parked shuttle, just as they can from a pack animal. This can be toggled via shuttle gizmo.
+  &#8226; Enable shuttle supplies to let pawns collect meals, medicine, and drugs from parked shuttles. This supports feeding patients, tending, scheduled drug use, addiction, and chemical dependency. Each shuttle has its own supplies toggle.
   &#8226; You can park a shuttle anywhere it is possible to place a shuttle blueprint, so landing shuttles aren't blocked by wall lights, floor coverings, etc.
   &#8226; In space, vacuum intensity is shown in the room stat display and while holding the alt key.
   &#8226; Bug fix: When placing floors, it is erroneously possible to place them under gravship hulls, which has no benefit.
   &#8226; Bug fix: With pawn dot silhouettes enabled, they are erroneously shown during gravship cutscenes.
   &#8226; Bug fix: When landing a gravship, deathresting pawns pop out of their beds due to erroneous sunlight detection.
-  &#8226; Bug fix: When landing a gravship and thus removing any map designators, buildings that were designated for flicking the power switch enter an erroneous state.
-  &#8226; Bug fix (1.6 only): Saving the game with a shuttle that has been built but not yet interacted with causes an error.
+  &#8226; Bug fix: Pending power-switch orders are restored for buildings moved by a gravship landing.
+  &#8226; Bug fix (1.6 only): Saving with a newly built, untouched shuttle can cause an error. RimWorld 1.7 handles this in vanilla.
   &#8226; Bug fix: Floors on top of substructure erroneously use the filth rate of the substructure instead.
 
 <size=18px><color=#5aa9d6>Fishing</color></size>
@@ -47,6 +49,17 @@
 ________________________________________________
 
 <size=18px><color=#5aa9d6>Updates</color></size>
+1.5.0
+  &#8226; Adds RimWorld 1.7 support alongside 1.6.
+  &#8226; Makes the extras opt-in for fresh installs and adds a separate bug-fix section in Mod Options.
+  &#8226; Prevents competing shuttle pickups and safely cancels stale feeding, tending, and supply jobs when their target moves or the game reloads.
+  &#8226; Keeps rejected outfit stand deliveries on the map and preserves body type and gear when switching bill integration on or off.
+  &#8226; Updates the gravship flick-order, pawn dot, and substructure filth fixes.
+
+<size=18px><color=#5aa9d6>Shuttle testing</color></size>
+Feeding, tending, and scheduled, addiction, and dependency drug pickups were tested with RimBridgeServer on RimWorld 1.7.5028 and native 1.6.4871. The tests covered successful pickup, moving the stack while a pawn was walking, and resuming after save and reload. Two-pawn pickup contention was also tested on both versions.
+
+<size=18px><color=#5aa9d6>Earlier updates</color></size>
 06/08/2026: Change patched method name according to new RimWorld update, to prevent startup errors
 05/01/2026: Fix bugs with placing floors and with room stats gizmo
 04/26/2026: Add additional space travel options
@@ -64,9 +77,11 @@ ________________________________________________
 10/02/2025: Fix startup errors with modded BodyTypeDefs
 
 <size=18px><color=#5aa9d6>Credits</color></size>
+  &#8226; Original mod by 1trickPwnyta (github.com/1trickPwnyta/OdysseyPatch).
+  &#8226; 1.7 port and maintenance by Draconomial.
   &#8226; Mod icon: twitter.com/mouse_draws
 	]]></description>
-	<url>https://github.com/1trickPwnyta/OdysseyPatch</url>
+	<url>https://github.com/Draconomial/OdysseyPatch</url>
 	<modDependencies>
 		<li>
 			<packageId>ludeon.rimworld.odyssey</packageId>
