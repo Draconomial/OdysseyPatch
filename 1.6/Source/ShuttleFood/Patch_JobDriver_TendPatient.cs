@@ -15,15 +15,15 @@ namespace OdysseyPatch.ShuttleFood
         {
             if (OdysseyPatchSettings.ShuttleFood)
             {
-                Toil goToShuttle = Toils_Shuttle.GotoShuttle(TargetIndex.C, job, doctor);
+                Toil goToShuttle = Toils_Shuttle.GotoShuttle(TargetIndex.C, TargetIndex.B, job, doctor);
                 __result.InsertRange(7, new[]
                 {
                     goToShuttle,
                     Toils_General.Wait(25).WithProgressBarToilDelay(TargetIndex.C),
-                    Toils_Haul.TakeFromOtherInventory(job.targetB.Thing, doctor.inventory.innerContainer, (job.targetB.Thing?.ParentHolder as CompTransporter)?.GetDirectlyHeldThings(), Medicine.GetMedicineCountToFullyHeal(patient), TargetIndex.B),
+                    Toils_Shuttle.TakeSupply(TargetIndex.B, TargetIndex.C, () => Medicine.GetMedicineCountToFullyHeal(patient)),
                     Toils_Jump.Jump(gotoToil)
                 });
-                __result.Insert(2, Toils_Shuttle.CheckItemInShuttle(job.targetB.Thing, TargetIndex.C, goToShuttle));
+                __result.Insert(2, Toils_Shuttle.CheckItemInShuttle(TargetIndex.B, TargetIndex.C, goToShuttle));
             }
         }
     }
