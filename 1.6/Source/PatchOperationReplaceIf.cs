@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using System.Xml;
 using Verse;
 
@@ -6,7 +6,7 @@ namespace OdysseyPatch
 {
     public class PatchOperationReplaceIf : PatchOperationReplace
     {
-        private XmlContainer setting;
+        private XmlContainer setting = null; // Populated by the XML loader.
 
         protected override bool ApplyWorker(XmlDocument xml)
         {

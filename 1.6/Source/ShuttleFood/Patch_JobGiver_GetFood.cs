@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using RimWorld;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,6 +11,7 @@ namespace OdysseyPatch.ShuttleFood
 {
     [HarmonyPatch(typeof(JobGiver_GetFood))]
     [HarmonyPatch("TryGiveJob")]
+    [HarmonyPatchSetting(nameof(OdysseyPatchSettings.ShuttleFood))]
     public static class Patch_JobGiver_GetFood
     {
         public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions, ILGenerator il)

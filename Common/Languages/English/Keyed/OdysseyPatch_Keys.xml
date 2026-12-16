@@ -45,4 +45,7 @@
 	<OdysseyPatch_AllowGrabbingSuppliesDesc>When enabled, pawns can freely grab food, medicine, and drugs from this shuttle as needed.</OdysseyPatch_AllowGrabbingSuppliesDesc>
 	<OdysseyPatch_ShowHeadgear>Show headgear</OdysseyPatch_ShowHeadgear>
 	<OdysseyPatch_Remaining>remaining</OdysseyPatch_Remaining>
+    <OdysseyPatch_Fixes>Bug fixes</OdysseyPatch_Fixes>
+    <OdysseyPatch_OptionsHelp>Optional changes start disabled for new installations. Restart RimWorld after changing options marked as requiring a restart.</OdysseyPatch_OptionsHelp>
+    <OdysseyPatch_FixesOnly>Disable all optional changes</OdysseyPatch_FixesOnly>
 </LanguageData>

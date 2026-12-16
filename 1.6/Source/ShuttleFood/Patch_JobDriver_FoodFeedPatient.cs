@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using RimWorld;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,6 +9,7 @@ namespace OdysseyPatch.ShuttleFood
 {
     [HarmonyPatch(typeof(JobDriver_FoodFeedPatient))]
     [HarmonyPatch("MakeNewToils")]
+    [HarmonyPatchSetting(nameof(OdysseyPatchSettings.ShuttleFood))]
     public static class Patch_JobDriver_FoodFeedPatient
     {
         public static IEnumerable<Toil> Postfix(IEnumerable<Toil> toils, Pawn ___pawn, Job ___job)

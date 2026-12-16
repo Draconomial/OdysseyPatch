@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using RimWorld;
 using System;
 using System.Collections.Generic;
@@ -10,6 +10,7 @@ namespace OdysseyPatch.OutfitStandGroupsInBills
 {
     [HarmonyPatch(typeof(Dialog_BillConfig))]
     [HarmonyPatch("FillOutputDropdownOptions")]
+    [HarmonyPatchSetting(nameof(OdysseyPatchSettings.OutfitStandGroupsInBills))]
     public static class Patch_Dialog_BillConfig
     {
         public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)

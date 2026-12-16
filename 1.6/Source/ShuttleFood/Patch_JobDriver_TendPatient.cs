@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using RimWorld;
 using System.Collections.Generic;
 using Verse;
@@ -8,6 +8,7 @@ namespace OdysseyPatch.ShuttleFood
 {
     [HarmonyPatch(typeof(JobDriver_TendPatient))]
     [HarmonyPatch(nameof(JobDriver_TendPatient.CollectMedicineToils))]
+    [HarmonyPatchSetting(nameof(OdysseyPatchSettings.ShuttleFood))]
     public static class Patch_JobDriver_TendPatient
     {
         public static void Postfix(Pawn doctor, Job job, Pawn patient, Toil gotoToil, List<Toil> __result)

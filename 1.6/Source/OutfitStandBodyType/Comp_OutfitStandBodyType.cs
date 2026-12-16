@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using RimWorld;
 using System.Collections.Generic;
 using System.Linq;
@@ -92,13 +92,11 @@ namespace OdysseyPatch.OutfitStandBodyType
 
         public override void PostExposeData()
         {
-            if (OdysseyPatchSettings.OutfitStandBodyType)
+            // Retain the saved preference while its UI is disabled.
+            Scribe_Defs.Look(ref bodyType, "bodyType");
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && bodyType == null)
             {
-                Scribe_Defs.Look(ref bodyType, "bodyType");
-                if (Scribe.mode == LoadSaveMode.PostLoadInit && bodyType == null)
-                {
-                    bodyType = BodyTypeDefOf.Male;
-                }
+                bodyType = BodyTypeDefOf.Male;
             }
         }
     }

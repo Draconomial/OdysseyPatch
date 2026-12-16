@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Verse;
+using Verse.AI;
 
 namespace OdysseyPatch.ShuttleFood
 {
@@ -37,6 +38,6 @@ namespace OdysseyPatch.ShuttleFood
     {
         public static Comp_GrabbableSupplies GetGrabbableSupplies(this Building_PassengerShuttle shuttle) => shuttle.GetComp<Comp_GrabbableSupplies>();
 
-        public static IEnumerable<Building_PassengerShuttle> GetShuttlesWithGrabbingEnabled(this Map map) => map.listerBuildings.AllBuildingsColonistOfClass<Building_PassengerShuttle>().Where(s => s.GetGrabbableSupplies()?.enabled == true);
+        public static IEnumerable<Building_PassengerShuttle> GetShuttlesWithGrabbingEnabled(this Map map, Pawn getter) => map.listerBuildings.AllBuildingsColonistOfClass<Building_PassengerShuttle>().Where(s => s.GetGrabbableSupplies()?.enabled == true && getter.CanReserve(s));
     }
 }

@@ -1,4 +1,4 @@
-﻿using RimWorld;
+using RimWorld;
 using UnityEngine;
 using Verse;
 
@@ -6,33 +6,36 @@ namespace OdysseyPatch
 {
     public class OdysseyPatchSettings : ModSettings
     {
-        public static bool OutfitStandGroupsInBills = true;
-        public static bool OutfitStandBodyType = true;
-        public static bool FishingZoneCopy = true;
-        public static bool AllowRemovingItemsFromOutfitStand = true;
-        public static bool WorldSearchEmptyTiles = true;
-        public static bool SubstructureOverlayOptions = true;
+        public static bool OutfitStandGroupsInBills;
+        public static bool OutfitStandBodyType;
+        public static bool FishingZoneCopy;
+        public static bool AllowRemovingItemsFromOutfitStand;
+        public static bool WorldSearchEmptyTiles;
+        public static bool SubstructureOverlayOptions;
         public static bool FloorsBlockedByHulls = true;
-        public static bool FishingInterruptions = true;
+        public static bool FishingInterruptions;
         public static bool SilhouettesHiddenByGravshipLanding = true;
-        public static bool AllowRemovingItemsFromOutfitStandAfterEquipping = true;
-        public static bool ShuttleFood = true;
-        public static bool GravshipCutsceneOptions = true;
+        public static bool AllowRemovingItemsFromOutfitStandAfterEquipping;
+        public static bool ShuttleFood;
+        public static bool GravshipCutsceneOptions;
         public static bool FlickSwitchesAfterLanding = true;
         public static bool DeathrestingPawnsTuckedInAfterLanding = true;
-        public static bool BiomeDangerWarningSuppressed = true;
-        public static bool OutfitStandsIgnoreStoredThingsBeauty = true;
-        public static bool FishingMishapsLessIntrusive = true;
+        public static bool BiomeDangerWarningSuppressed;
+        public static bool OutfitStandsIgnoreStoredThingsBeauty;
+        public static bool FishingMishapsLessIntrusive;
         public static bool ShuttleSavingError = true;
-        public static bool ShuttleBlockedByLess = true;
-        public static bool StatuesDontHaveHeadgear = true;
+        public static bool ShuttleBlockedByLess;
+        public static bool StatuesDontHaveHeadgear;
         public static bool StatueConsistency = true;
         public static bool FilthMultiplierFixForSubstructure = true;
-        public static bool ShowRemainingSubstructureCapacity = true;
-        public static bool GravshipShieldGeneratorRadiusDisplay = true;
-        public static bool VacuumIntensityRoomStat = true;
-        public static bool GravshipBuildRadiusSeparate = true;
+        public static bool ShowRemainingSubstructureCapacity;
+        public static bool GravshipShieldGeneratorRadiusDisplay;
+        public static bool VacuumIntensityRoomStat;
+        public static bool GravshipBuildRadiusSeparate;
         
+        // The old format omitted true values. Keep the previous defaults for
+        // those files, but record an explicit schema for new opt-in settings.
+        private int settingsVersion = 1;
         private static Vector2 scrollPosition;
         private static float y;
         
@@ -43,21 +46,32 @@ namespace OdysseyPatch
             Listing_Standard listing = new Listing_Standard() { maxOneColumn = true };
             listing.Begin(viewRect);
 
+            listing.Label("OdysseyPatch_OptionsHelp".Translate());
+            if (listing.ButtonText("OdysseyPatch_FixesOnly".Translate()))
+            {
+                DisableExtras();
+            }
+            listing.Gap();
+            DoHeader(listing, "OdysseyPatch_Fixes");
+            DoSetting(listing, "OdysseyPatch_FloorsBlockedByHulls", ref FloorsBlockedByHulls, bugFix: true);
+            DoSetting(listing, "OdysseyPatch_SilhouettesHiddenByGravshipLanding", ref SilhouettesHiddenByGravshipLanding, bugFix: true);
+            DoSetting(listing, "OdysseyPatch_DeathrestingPawnsTuckedInAfterLanding", ref DeathrestingPawnsTuckedInAfterLanding, bugFix: true, dependsOn: ModsConfig.BiotechActive);
+            DoSetting(listing, "OdysseyPatch_FlickSwitchesAfterLanding", ref FlickSwitchesAfterLanding, bugFix: true);
+#if !NET10_0_OR_GREATER
+            DoSetting(listing, "OdysseyPatch_ShuttleSavingError", ref ShuttleSavingError, bugFix: true);
+#endif
+            DoSetting(listing, "OdysseyPatch_FilthMultiplierFixForSubstructure", ref FilthMultiplierFixForSubstructure, bugFix: true);
+            DoSetting(listing, "OdysseyPatch_StatueConsistency", ref StatueConsistency, bugFix: true, dependsOn: ModsConfig.BiotechActive);
+            listing.Gap();
             DoHeader(listing, "OdysseyPatch_SpaceTravel");
             DoSetting(listing, "OdysseyPatch_GravshipCutsceneOptions", ref GravshipCutsceneOptions);
             DoSetting(listing, "OdysseyPatch_SubstructureOverlayOptions", ref SubstructureOverlayOptions);
             DoSetting(listing, "OdysseyPatch_GravshipBuildRadiusSeparate", ref GravshipBuildRadiusSeparate);
             DoSetting(listing, "OdysseyPatch_ShowRemainingSubstructureCapacity", ref ShowRemainingSubstructureCapacity);
             DoSetting(listing, "OdysseyPatch_GravshipShieldGeneratorRadiusDisplay", ref GravshipShieldGeneratorRadiusDisplay);
-            DoSetting(listing, "OdysseyPatch_ShuttleFood", ref ShuttleFood);
+            DoSetting(listing, "OdysseyPatch_ShuttleFood", ref ShuttleFood, restartRequired: true);
             DoSetting(listing, "OdysseyPatch_ShuttleBlockedByLess", ref ShuttleBlockedByLess);
             DoSetting(listing, "OdysseyPatch_VacuumIntensityRoomStat", ref VacuumIntensityRoomStat);
-            DoSetting(listing, "OdysseyPatch_FloorsBlockedByHulls", ref FloorsBlockedByHulls, bugFix: true);
-            DoSetting(listing, "OdysseyPatch_SilhouettesHiddenByGravshipLanding", ref SilhouettesHiddenByGravshipLanding, bugFix: true);
-            DoSetting(listing, "OdysseyPatch_DeathrestingPawnsTuckedInAfterLanding", ref DeathrestingPawnsTuckedInAfterLanding, bugFix: true, dependsOn: ModsConfig.BiotechActive);
-            DoSetting(listing, "OdysseyPatch_FlickSwitchesAfterLanding", ref FlickSwitchesAfterLanding, bugFix: true);
-            DoSetting(listing, "OdysseyPatch_ShuttleSavingError", ref ShuttleSavingError, bugFix: true);
-            DoSetting(listing, "OdysseyPatch_FilthMultiplierFixForSubstructure", ref FilthMultiplierFixForSubstructure, bugFix: true);
             
             listing.Gap();
 
@@ -75,7 +89,6 @@ namespace OdysseyPatch
             DoSetting(listing, "OdysseyPatch_AllowRemovingItemsFromOutfitStandAfterEquipping", ref AllowRemovingItemsFromOutfitStandAfterEquipping);
             DoSetting(listing, "OdysseyPatch_OutfitStandsIgnoreStoredThingsBeauty", ref OutfitStandsIgnoreStoredThingsBeauty);
             DoSetting(listing, "OdysseyPatch_StatuesDontHaveHeadgear", ref StatuesDontHaveHeadgear);
-            DoSetting(listing, "OdysseyPatch_StatueConsistency", ref StatueConsistency, bugFix: true, dependsOn: ModsConfig.BiotechActive);
 
             listing.Gap();
 
@@ -107,33 +120,60 @@ namespace OdysseyPatch
             }
         }
 
+        private static void DisableExtras()
+        {
+            OutfitStandGroupsInBills = false;
+            OutfitStandBodyType = false;
+            FishingZoneCopy = false;
+            AllowRemovingItemsFromOutfitStand = false;
+            WorldSearchEmptyTiles = false;
+            SubstructureOverlayOptions = false;
+            FishingInterruptions = false;
+            AllowRemovingItemsFromOutfitStandAfterEquipping = false;
+            ShuttleFood = false;
+            GravshipCutsceneOptions = false;
+            BiomeDangerWarningSuppressed = false;
+            OutfitStandsIgnoreStoredThingsBeauty = false;
+            FishingMishapsLessIntrusive = false;
+            ShuttleBlockedByLess = false;
+            StatuesDontHaveHeadgear = false;
+            ShowRemainingSubstructureCapacity = false;
+            GravshipShieldGeneratorRadiusDisplay = false;
+            VacuumIntensityRoomStat = false;
+            GravshipBuildRadiusSeparate = false;
+        }
+
         public override void ExposeData()
         {
-            Scribe_Values.Look(ref OutfitStandGroupsInBills, "OutfitStandGroupsInBills", true);
-            Scribe_Values.Look(ref OutfitStandBodyType, "OutfitStandBodyType", true);
-            Scribe_Values.Look(ref FishingZoneCopy, "FishingZoneCopy", true);
-            Scribe_Values.Look(ref AllowRemovingItemsFromOutfitStand, "AllowRemovingItemsFromOutfitStand", true);
-            Scribe_Values.Look(ref WorldSearchEmptyTiles, "WorldSearchEmptyTiles", true);
-            Scribe_Values.Look(ref SubstructureOverlayOptions, "SubstructureOverlayOptions", true);
-            Scribe_Values.Look(ref FloorsBlockedByHulls, "FloorsBlockedByHulls", true);
-            Scribe_Values.Look(ref FishingInterruptions, "FishingInterruptions", true);
-            Scribe_Values.Look(ref SilhouettesHiddenByGravshipLanding, "SilhouettesHiddenByGravshipLanding", true);
-            Scribe_Values.Look(ref AllowRemovingItemsFromOutfitStandAfterEquipping, "AllowRemovingItemsFromOutfitStandAfterEquipping", true);
-            Scribe_Values.Look(ref ShuttleFood, "ShuttleFood", true);
-            Scribe_Values.Look(ref GravshipCutsceneOptions, "GravshipCutsceneOptions", true);
-            Scribe_Values.Look(ref FlickSwitchesAfterLanding, "FlickSwitchesAfterLanding", true);
-            Scribe_Values.Look(ref DeathrestingPawnsTuckedInAfterLanding, "DeathrestingPawnsTuckedInAfterLanding", true);
-            Scribe_Values.Look(ref OutfitStandsIgnoreStoredThingsBeauty, "OutfitStandsIgnoreStoredThingsBeauty", true);
-            Scribe_Values.Look(ref FishingMishapsLessIntrusive, "FishingMishapsLessIntrusive", true);
-            Scribe_Values.Look(ref ShuttleSavingError, "ShuttleSavingError", true);
-            Scribe_Values.Look(ref ShuttleBlockedByLess, "ShuttleBlockedByLess", true);
-            Scribe_Values.Look(ref StatuesDontHaveHeadgear, "StatuesDontHaveHeadgear", true);
-            Scribe_Values.Look(ref StatueConsistency, "StatueConsistency", true);
-            Scribe_Values.Look(ref FilthMultiplierFixForSubstructure, "FilthMultiplierFixForSubstructure", true);
-            Scribe_Values.Look(ref ShowRemainingSubstructureCapacity, "ShowRemainingSubstructureCapacity", true);
-            Scribe_Values.Look(ref GravshipShieldGeneratorRadiusDisplay, "GravshipShieldGeneratorRadiusDisplay", true);
-            Scribe_Values.Look(ref VacuumIntensityRoomStat, "VacuumIntensityRoomStat", true);
-            Scribe_Values.Look(ref GravshipBuildRadiusSeparate, "GravshipBuildRadiusSeparate", true);
+            Scribe_Values.Look(ref settingsVersion, "settingsVersion", 0);
+            bool legacy = settingsVersion == 0;
+            settingsVersion = 1;
+            Scribe_Values.Look(ref OutfitStandGroupsInBills, nameof(OutfitStandGroupsInBills), legacy);
+            Scribe_Values.Look(ref OutfitStandBodyType, nameof(OutfitStandBodyType), legacy);
+            Scribe_Values.Look(ref FishingZoneCopy, nameof(FishingZoneCopy), legacy);
+            Scribe_Values.Look(ref AllowRemovingItemsFromOutfitStand, nameof(AllowRemovingItemsFromOutfitStand), legacy);
+            Scribe_Values.Look(ref WorldSearchEmptyTiles, nameof(WorldSearchEmptyTiles), legacy);
+            Scribe_Values.Look(ref SubstructureOverlayOptions, nameof(SubstructureOverlayOptions), legacy);
+            Scribe_Values.Look(ref FloorsBlockedByHulls, nameof(FloorsBlockedByHulls), true);
+            Scribe_Values.Look(ref FishingInterruptions, nameof(FishingInterruptions), legacy);
+            Scribe_Values.Look(ref SilhouettesHiddenByGravshipLanding, nameof(SilhouettesHiddenByGravshipLanding), true);
+            Scribe_Values.Look(ref AllowRemovingItemsFromOutfitStandAfterEquipping, nameof(AllowRemovingItemsFromOutfitStandAfterEquipping), legacy);
+            Scribe_Values.Look(ref ShuttleFood, nameof(ShuttleFood), legacy);
+            Scribe_Values.Look(ref GravshipCutsceneOptions, nameof(GravshipCutsceneOptions), legacy);
+            Scribe_Values.Look(ref FlickSwitchesAfterLanding, nameof(FlickSwitchesAfterLanding), true);
+            Scribe_Values.Look(ref DeathrestingPawnsTuckedInAfterLanding, nameof(DeathrestingPawnsTuckedInAfterLanding), true);
+            Scribe_Values.Look(ref BiomeDangerWarningSuppressed, nameof(BiomeDangerWarningSuppressed), legacy);
+            Scribe_Values.Look(ref OutfitStandsIgnoreStoredThingsBeauty, nameof(OutfitStandsIgnoreStoredThingsBeauty), legacy);
+            Scribe_Values.Look(ref FishingMishapsLessIntrusive, nameof(FishingMishapsLessIntrusive), legacy);
+            Scribe_Values.Look(ref ShuttleSavingError, nameof(ShuttleSavingError), true);
+            Scribe_Values.Look(ref ShuttleBlockedByLess, nameof(ShuttleBlockedByLess), legacy);
+            Scribe_Values.Look(ref StatuesDontHaveHeadgear, nameof(StatuesDontHaveHeadgear), legacy);
+            Scribe_Values.Look(ref StatueConsistency, nameof(StatueConsistency), true);
+            Scribe_Values.Look(ref FilthMultiplierFixForSubstructure, nameof(FilthMultiplierFixForSubstructure), true);
+            Scribe_Values.Look(ref ShowRemainingSubstructureCapacity, nameof(ShowRemainingSubstructureCapacity), legacy);
+            Scribe_Values.Look(ref GravshipShieldGeneratorRadiusDisplay, nameof(GravshipShieldGeneratorRadiusDisplay), legacy);
+            Scribe_Values.Look(ref VacuumIntensityRoomStat, nameof(VacuumIntensityRoomStat), legacy);
+            Scribe_Values.Look(ref GravshipBuildRadiusSeparate, nameof(GravshipBuildRadiusSeparate), legacy);
         }
     }
 }

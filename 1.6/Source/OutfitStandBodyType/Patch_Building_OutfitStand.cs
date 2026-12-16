@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using RimWorld;
 using System.Collections.Generic;
 using System.Linq;
@@ -72,7 +72,7 @@ namespace OdysseyPatch.OutfitStandBodyType
             {
                 scale /= 1.2f;
                 Comp_OutfitStandBodyType comp = stand.GetComp<Comp_OutfitStandBodyType>();
-                if (comp.bodyType == BodyTypeDefOf.Hulk)
+                if (comp?.bodyType == BodyTypeDefOf.Hulk)
                 {
                     return scale * Comp_OutfitStandBodyType.hulkScale;
                 }

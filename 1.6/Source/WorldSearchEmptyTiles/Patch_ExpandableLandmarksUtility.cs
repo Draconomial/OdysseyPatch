@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using RimWorld;
 using RimWorld.Planet;
 using System.Collections.Generic;
@@ -12,6 +12,7 @@ namespace OdysseyPatch.WorldSearchEmptyTiles
 {
     [HarmonyPatch(typeof(ExpandableLandmarksUtility))]
     [HarmonyPatch("get_LandmarksToShow")]
+    [HarmonyPatchSetting(nameof(OdysseyPatchSettings.WorldSearchEmptyTiles))]
     public static class Patch_ExpandableLandmarksUtility_LandmarksToShow
     {
         public static List<PlanetTile> Postfix(List<PlanetTile> tiles)
@@ -34,6 +35,7 @@ namespace OdysseyPatch.WorldSearchEmptyTiles
 
     [HarmonyPatch(typeof(ExpandableLandmarksUtility))]
     [HarmonyPatch(nameof(ExpandableLandmarksUtility.ExpandableLandmarksOnGUI))]
+    [HarmonyPatchSetting(nameof(OdysseyPatchSettings.WorldSearchEmptyTiles))]
     public static class Patch_ExpandableLandmarksUtility_ExpandableLandmarksOnGUI
     {
         public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)

@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using RimWorld;
 using RimWorld.Planet;
 using System.Collections.Generic;
@@ -12,6 +12,7 @@ namespace OdysseyPatch.WorldSearchEmptyTiles
     [HarmonyPatch(typeof(WorldSearchElement))]
     [HarmonyPatch(nameof(WorldSearchElement.DisplayLabel))]
     [HarmonyPatch(MethodType.Getter)]
+    [HarmonyPatchSetting(nameof(OdysseyPatchSettings.WorldSearchEmptyTiles))]
     public static class Patch_WorldSearchElement
     {
         public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)

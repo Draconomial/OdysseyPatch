@@ -3,11 +3,12 @@
 	<name>1trickPwnyta's Odyssey Patch</name>
 	<author>1trickPwnyta</author>
 	<packageId>odysseypatch.1trickPwnyta</packageId>
-	<modVersion>1.4.2</modVersion>
+	<modVersion>1.5.0</modVersion>
 	<supportedVersions>
 		<li>1.6</li>
+		<li>1.7</li>
 	</supportedVersions>
-	<description><![CDATA[This mod makes a handful of small tweaks to the Odyssey DLC that are intended to make the game a bit more enjoyable without changing the gameplay too much. Each tweak can be toggled on or off in the mod settings.
+	<description><![CDATA[This mod makes a handful of small tweaks to the Odyssey DLC that are intended to make the game a bit more enjoyable without changing the gameplay too much. Bug fixes have a separate section in mod settings. Optional features start disabled for new installations. Existing preferences are preserved.
 
 <size=18px><color=#5aa9d6>Space travel</color></size>
   &#8226; Gravship takeoff/landing cutscenes can be skipped by pressing Enter.
@@ -22,7 +23,7 @@
   &#8226; Bug fix: With pawn dot silhouettes enabled, they are erroneously shown during gravship cutscenes.
   &#8226; Bug fix: When landing a gravship, deathresting pawns pop out of their beds due to erroneous sunlight detection.
   &#8226; Bug fix: When landing a gravship and thus removing any map designators, buildings that were designated for flicking the power switch enter an erroneous state.
-  &#8226; Bug fix: Saving the game with a shuttle that has been built but not yet interacted with causes an error.
+  &#8226; Bug fix (1.6 only): Saving the game with a shuttle that has been built but not yet interacted with causes an error.
   &#8226; Bug fix: Floors on top of substructure erroneously use the filth rate of the substructure instead.
 
 <size=18px><color=#5aa9d6>Fishing</color></size>

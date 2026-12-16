@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -7,6 +7,7 @@ namespace OdysseyPatch.WorldSearchEmptyTiles
 {
     [HarmonyPatch(typeof(Dialog_Search<WorldSearchElement>))]
     [HarmonyPatch(nameof(Dialog_Search<WorldSearchElement>.DoWindowContents))]
+    [HarmonyPatchSetting(nameof(OdysseyPatchSettings.WorldSearchEmptyTiles))]
     public static class Patch_Dialog_Search
     {
         public static bool fullSearch = false;

@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using RimWorld;
 using System.Collections.Generic;
 using Verse;
@@ -8,6 +8,7 @@ namespace OdysseyPatch.OutfitStandGroupsInBills
     [HarmonyPatch(typeof(SlotGroup))]
     [HarmonyPatch(MethodType.Getter)]
     [HarmonyPatch(nameof(SlotGroup.HeldThings))]
+    [HarmonyPatchSetting(nameof(OdysseyPatchSettings.OutfitStandGroupsInBills))]
     public static class Patch_SlotGroup_HeldThings
     {
         public static bool Prefix(ISlotGroupParent ___parent, ref IEnumerable<Thing> __result)
@@ -24,6 +25,7 @@ namespace OdysseyPatch.OutfitStandGroupsInBills
     [HarmonyPatch(typeof(SlotGroup))]
     [HarmonyPatch(MethodType.Getter)]
     [HarmonyPatch(nameof(SlotGroup.HeldThingsCount))]
+    [HarmonyPatchSetting(nameof(OdysseyPatchSettings.OutfitStandGroupsInBills))]
     public static class Patch_SlotGroup_HeldThingsCount
     {
         public static bool Prefix(ISlotGroupParent ___parent, ref int __result)

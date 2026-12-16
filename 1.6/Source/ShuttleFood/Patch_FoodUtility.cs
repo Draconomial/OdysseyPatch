@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using RimWorld;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,6 +10,7 @@ namespace OdysseyPatch.ShuttleFood
 {
     [HarmonyPatch(typeof(FoodUtility))]
     [HarmonyPatch("<TryFindBestFoodSourceFor>g__FirstFoodInClosestPackAnimalInventory|11_0")]
+    [HarmonyPatchSetting(nameof(OdysseyPatchSettings.ShuttleFood))]
     public static class Patch_FoodUtility
     {
         public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
@@ -38,7 +39,7 @@ namespace OdysseyPatch.ShuttleFood
             if (OdysseyPatchSettings.ShuttleFood && food == null && eater.IsColonist && getter.IsColonist && getter.RaceProps.ToolUser && getter.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation))
             {
                 Building_PassengerShuttle bestShuttle = null;
-                foreach (Building_PassengerShuttle shuttle in getter.Map.GetShuttlesWithGrabbingEnabled())
+                foreach (Building_PassengerShuttle shuttle in getter.Map.GetShuttlesWithGrabbingEnabled(getter))
                 {
                     Thing thing = BestFoodInContainer(shuttle.TransporterComp.innerContainer, eater, getter, foodPref, allowVenerated);
                     if (thing != null && (bestShuttle == null || (getter.Position - bestShuttle.Position).LengthManhattan > (getter.Position - shuttle.Position).LengthManhattan) && !shuttle.IsForbidden(getter) && getter.CanReach(shuttle, PathEndMode.InteractionCell, Danger.Some))

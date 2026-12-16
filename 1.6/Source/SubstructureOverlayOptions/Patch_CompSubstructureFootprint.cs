@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using RimWorld;
 using System.Collections.Generic;
 using System.Linq;
@@ -58,15 +58,13 @@ namespace OdysseyPatch.SubstructureOverlayOptions
     {
         public static void Postfix(CompSubstructureFootprint __instance)
         {
-            if (OdysseyPatchSettings.SubstructureOverlayOptions)
+            // Retain the saved preference while its UI is disabled.
+            bool alwaysEnabled = Patch_CompSubstructureFootprint_CompGetGizmosExtra.alwaysEnabled.Contains(__instance);
+            Scribe_Values.Look(ref alwaysEnabled, "alwaysEnabled", false);
+            if (Scribe.mode == LoadSaveMode.LoadingVars)
             {
-                bool alwaysEnabled = Patch_CompSubstructureFootprint_CompGetGizmosExtra.alwaysEnabled.Contains(__instance);
-                Scribe_Values.Look(ref alwaysEnabled, "alwaysEnabled", false);
-                if (Scribe.mode == LoadSaveMode.LoadingVars)
-                {
-                    if (alwaysEnabled) Patch_CompSubstructureFootprint_CompGetGizmosExtra.alwaysEnabled.Add(__instance);
-                    else Patch_CompSubstructureFootprint_CompGetGizmosExtra.alwaysEnabled.Remove(__instance);
-                }
+                if (alwaysEnabled) Patch_CompSubstructureFootprint_CompGetGizmosExtra.alwaysEnabled.Add(__instance);
+                else Patch_CompSubstructureFootprint_CompGetGizmosExtra.alwaysEnabled.Remove(__instance);
             }
         }
     }

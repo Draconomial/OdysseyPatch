@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using RimWorld;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,6 +11,7 @@ namespace OdysseyPatch.ShuttleFood
 {
     [HarmonyPatch(typeof(JobGiver_SatisfyChemicalNeed))]
     [HarmonyPatch("TryGiveJob")]
+    [HarmonyPatchSetting(nameof(OdysseyPatchSettings.ShuttleFood))]
     public static class Patch_JobGiver_SatisfyChemicalNeed_TryGiveJob
     {
         public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions, ILGenerator il)
@@ -52,6 +53,7 @@ namespace OdysseyPatch.ShuttleFood
 
     [HarmonyPatch(typeof(JobGiver_SatisfyChemicalNeed))]
     [HarmonyPatch("FindDrugFor")]
+    [HarmonyPatchSetting(nameof(OdysseyPatchSettings.ShuttleFood))]
     public static class Patch_JobGiver_SatisfyChemicalNeed_FindDrugFor
     {
         public static void Postfix(Pawn pawn, Need_Chemical need, ref Thing __result)
@@ -61,7 +63,7 @@ namespace OdysseyPatch.ShuttleFood
                 if (pawn.IsColonist && pawn.Map != null)
                 {
                     Hediff_Addiction addictionHediff = need.AddictionHediff;
-                    foreach (Building_PassengerShuttle shuttle in pawn.Map.GetShuttlesWithGrabbingEnabled())
+                    foreach (Building_PassengerShuttle shuttle in pawn.Map.GetShuttlesWithGrabbingEnabled(pawn))
                     {
                         foreach (Thing thing in shuttle.TransporterComp.innerContainer)
                         {

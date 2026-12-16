@@ -53,6 +53,11 @@ namespace OdysseyPatch.OutfitStandGroupsInBills
 
         public void Notify_ReceivedThing(Thing newItem)
         {
+            // A delivery can reach this cell after another pawn fills the slot.
+            // Leave rejected items on the map rather than orphaning them.
+            if (!newItem.Spawned || !((IHaulDestination)this).Accepts(newItem))
+                return;
+
             newItem.DeSpawn();
             if (newItem is Apparel apparel)
             {
@@ -62,6 +67,17 @@ namespace OdysseyPatch.OutfitStandGroupsInBills
             {
                 TryAddHeldWeapon(newItem);
             }
+
+            if (!newItem.Destroyed && !newItem.Spawned && newItem.ParentHolder == null)
+                DropRejectedItem(newItem, this);
+        }
+
+        internal static void DropRejectedItem(Thing item, Building_OutfitStand stand)
+        {
+            // Avoid re-entering Notify_ReceivedThing on the same storage cell.
+            if (!GenPlace.TryPlaceThing(item, stand.Position, stand.Map, ThingPlaceMode.Near,
+                    null, cell => !stand.OccupiedRect().Contains(cell)))
+                GenSpawn.Spawn(item, stand.Position, stand.Map);
         }
 
         public string SlotYielderLabel() => LabelCap;

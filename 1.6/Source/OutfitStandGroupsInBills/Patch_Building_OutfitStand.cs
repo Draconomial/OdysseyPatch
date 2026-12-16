@@ -1,4 +1,5 @@
 ﻿using HarmonyLib;
+using OdysseyPatch.OutfitStandBodyType;
 using RimWorld;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,11 +13,25 @@ namespace OdysseyPatch.OutfitStandGroupsInBills
     {
         public static void Postfix(Building_OutfitStand __instance, Map map)
         {
-            if (__instance.def.thingClass != __instance.GetType())
+            // Only migrate the two exact pairs owned by our XML patch.
+            var oldClass = __instance.GetType();
+            var newClass = __instance.def.thingClass;
+            if ((oldClass == typeof(Building_OutfitStand) && newClass == typeof(SlotGroupParent_OutfitStand)) ||
+                (oldClass == typeof(SlotGroupParent_OutfitStand) && newClass == typeof(Building_OutfitStand)) ||
+                (oldClass == typeof(Building_KidOutfitStand) && newClass == typeof(SlotGroupParent_KidOutfitStand)) ||
+                (oldClass == typeof(SlotGroupParent_KidOutfitStand) && newClass == typeof(Building_KidOutfitStand)))
             {
                 LongEventHandler.ExecuteWhenFinished(() =>
                 {
+                    if (!__instance.Spawned || __instance.Map != map)
+                        return;
+
                     Building_OutfitStand outfitStand = ThingMaker.MakeThing(__instance.def, __instance.Stuff) as Building_OutfitStand;
+
+                    var body = __instance.GetComp<Comp_OutfitStandBodyType>();
+                    var replacementBody = outfitStand.GetComp<Comp_OutfitStandBodyType>();
+                    if (body != null && replacementBody != null)
+                        replacementBody.bodyType = body.bodyType;
 
                     outfitStand.StoreSettings.CopyFrom(__instance.StoreSettings);
                     bool allowHauling = (__instance as IHaulSource).HaulSourceEnabled;
@@ -43,9 +58,7 @@ namespace OdysseyPatch.OutfitStandGroupsInBills
                     }
 
                     __instance.DeSpawn();
-                    GenSpawn.Spawn(outfitStand, position, map);
-
-                    outfitStand.Rotation = rotation;
+                    GenSpawn.Spawn(outfitStand, position, map, rotation);
                     
                     foreach (Thing item in items)
                     {
@@ -57,6 +70,8 @@ namespace OdysseyPatch.OutfitStandGroupsInBills
                         {
                             outfitStand.TryAddHeldWeapon(item);
                         }
+                        if (!item.Destroyed && !item.Spawned && item.ParentHolder == null)
+                            SlotGroupParent_OutfitStand.DropRejectedItem(item, outfitStand);
                     }
                 });
             }

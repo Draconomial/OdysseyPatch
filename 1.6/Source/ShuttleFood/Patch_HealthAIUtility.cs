@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using RimWorld;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,6 +11,7 @@ namespace OdysseyPatch.ShuttleFood
 {
     [HarmonyPatch(typeof(HealthAIUtility))]
     [HarmonyPatch(nameof(HealthAIUtility.FindBestMedicine))]
+    [HarmonyPatchSetting(nameof(OdysseyPatchSettings.ShuttleFood))]
     public static class Patch_HealthAIUtility
     {
         private static MethodBase healthAIUtility_FindBestMedicine_GetBestMedInInventory = typeof(HealthAIUtility).GetNestedType("<>c__DisplayClass9_0", BindingFlags.NonPublic).Method("<FindBestMedicine>g__GetBestMedInInventory|2");
@@ -36,7 +37,7 @@ namespace OdysseyPatch.ShuttleFood
         {
             if (OdysseyPatchSettings.ShuttleFood && medicine == null)
             {
-                foreach (Building_PassengerShuttle shuttle in healer.Map.GetShuttlesWithGrabbingEnabled())
+                foreach (Building_PassengerShuttle shuttle in healer.Map.GetShuttlesWithGrabbingEnabled(healer))
                 {
                     Thing thing = BestMedInInventory(obj, shuttle.TransporterComp.innerContainer);
                     if (thing != null && (medicine == null || PriorityOf(medicine) < PriorityOf(thing)) && !shuttle.IsForbidden(healer) && healer.CanReach(shuttle, PathEndMode.InteractionCell, Danger.Some))

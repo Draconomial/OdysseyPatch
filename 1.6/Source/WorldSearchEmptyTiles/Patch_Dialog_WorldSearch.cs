@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using RimWorld;
 using RimWorld.Planet;
 using System.Collections.Generic;
@@ -9,6 +9,7 @@ namespace OdysseyPatch.WorldSearchEmptyTiles
 {
     [HarmonyPatch(typeof(Dialog_WorldSearch))]
     [HarmonyPatch(MethodType.Constructor)]
+    [HarmonyPatchSetting(nameof(OdysseyPatchSettings.WorldSearchEmptyTiles))]
     public static class Patch_Dialog_WorldSearch_ctor
     {
         public static void Prefix(List<WorldSearchElement> ___searchSet)
@@ -19,6 +20,7 @@ namespace OdysseyPatch.WorldSearchEmptyTiles
 
     [HarmonyPatch(typeof(Dialog_WorldSearch))]
     [HarmonyPatch("InitializeSearchSet")]
+    [HarmonyPatchSetting(nameof(OdysseyPatchSettings.WorldSearchEmptyTiles))]
     public static class Patch_Dialog_WorldSearch_InitializeSearchSet
     {
         public static void Postfix(Dialog_WorldSearch __instance, List<WorldSearchElement> ___searchSet)

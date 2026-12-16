@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using Verse;
 
 namespace OdysseyPatch.SilhouettesHiddenByGravshipLanding
@@ -11,7 +11,7 @@ namespace OdysseyPatch.SilhouettesHiddenByGravshipLanding
         {
             if (OdysseyPatchSettings.SilhouettesHiddenByGravshipLanding)
             {
-                if (WorldComponent_GravshipController.GravshipRenderInProgess || Find.ScreenshotModeHandler.Active)
+                if (WorldComponent_GravshipController.CutsceneInProgress || WorldComponent_GravshipController.GravshipRenderInProgess || Find.ScreenshotModeHandler.Active)
                 {
                     __result = false;
                 }

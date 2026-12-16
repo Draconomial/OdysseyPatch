@@ -3,13 +3,16 @@ $path = "$env:RIMWORLD\Mods\$(($PSScriptRoot | gi).Name)"
 Copy-Item "$path\About\PublishedFileId.txt" "$PSScriptRoot\About"
 Remove-Item -Recurse "$path\*"
 mkdir $path
+Copy-Item "$PSScriptRoot/LoadFolders.xml" $path
 @(
 	".",
 	"1.2",
 	"1.3",
 	"1.4",
 	"1.5",
-	"1.6"
+	"1.6",
+	"1.7",
+	"Common"
 ) | %{
 	$base = $_
 	@(

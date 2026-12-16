@@ -16,7 +16,7 @@ namespace OdysseyPatch
             Settings = GetSettings<OdysseyPatchSettings>();
             
             var harmony = new Harmony(PACKAGE_ID);
-            harmony.PatchAllUncategorized();
+            harmony.PatchAllUncategorized(typeof(OdysseyPatchMod).Assembly);
             
             Log.Message($"[{PACKAGE_NAME}] Loaded.");
         }

@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using RimWorld;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,6 +18,11 @@ namespace OdysseyPatch.FilthMultiplierFixForSubstructure
             return instructionsList;
         }
 
-        private static TerrainDef TerrainAt(TerrainGrid grid, IntVec3 c) => OdysseyPatchSettings.FilthMultiplierFixForSubstructure ? grid.TerrainAt(c) : grid.FoundationAt(c);
+        private static TerrainDef TerrainAt(TerrainGrid grid, IntVec3 c)
+        {
+            TerrainDef foundation = grid.FoundationAt(c);
+            return OdysseyPatchSettings.FilthMultiplierFixForSubstructure && foundation == TerrainDefOf.Substructure
+                ? grid.TerrainAt(c) : foundation;
+        }
     }
 }
