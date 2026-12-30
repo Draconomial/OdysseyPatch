@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<VacuumIntensity.label>真空强度</VacuumIntensity.label>
+	<VacuumIntensity.scoreStages.0.label>无</VacuumIntensity.scoreStages.0.label>
+	<VacuumIntensity.scoreStages.1.label>轻微</VacuumIntensity.scoreStages.1.label>
+	<VacuumIntensity.scoreStages.2.label>显著</VacuumIntensity.scoreStages.2.label>
+	<VacuumIntensity.scoreStages.3.label>完全</VacuumIntensity.scoreStages.3.label>
+</LanguageData>

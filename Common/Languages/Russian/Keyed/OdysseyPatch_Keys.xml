@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<OdysseyPatch_SpaceTravel>Космические перелёты</OdysseyPatch_SpaceTravel>
+	<OdysseyPatch_Fishing>Рыбалка</OdysseyPatch_Fishing>
+	<OdysseyPatch_OutfitStands>Стойки для одежды и статуи</OdysseyPatch_OutfitStands>
+	<OdysseyPatch_Misc>Разное</OdysseyPatch_Misc>
+	<OdysseyPatch_OutfitStandGroupsInBills>Разрешить брать материалы и относить изделия в группы стоек для одежды в заданиях</OdysseyPatch_OutfitStandGroupsInBills>
+	<OdysseyPatch_OutfitStandBodyType>Настраиваемый тип телосложения стоек для одежды</OdysseyPatch_OutfitStandBodyType>
+	<OdysseyPatch_FishingZoneCopy>Настройки зон рыбалки можно копировать и вставлять</OdysseyPatch_FishingZoneCopy>
+	<OdysseyPatch_AllowRemovingItemsFromOutfitStand>По умолчанию разрешать забирать предметы со стоек для одежды</OdysseyPatch_AllowRemovingItemsFromOutfitStand>
+	<OdysseyPatch_WorldSearchEmptyTiles>Разрешить полный поиск по миру по всем клеткам</OdysseyPatch_WorldSearchEmptyTiles>
+	<OdysseyPatch_SubstructureOverlayOptions>Разрешить всегда показывать слой подконструкции</OdysseyPatch_SubstructureOverlayOptions>
+	<OdysseyPatch_FloorsBlockedByHulls>Полы ошибочно можно строить под обшивкой гравикорабля</OdysseyPatch_FloorsBlockedByHulls>
+	<OdysseyPatch_FishingInterruptions>Не давать пешкам рыбачить до голода или истощения</OdysseyPatch_FishingInterruptions>
+	<OdysseyPatch_SilhouettesHiddenByGravshipLanding>Точечная подсветка пешек ошибочно видна во время заставок гравикорабля</OdysseyPatch_SilhouettesHiddenByGravshipLanding>
+	<OdysseyPatch_AllowRemovingItemsFromOutfitStandAfterEquipping>Не отключать разрешение на снятие предметов со стойки при приказе надеть комплект</OdysseyPatch_AllowRemovingItemsFromOutfitStandAfterEquipping>
+	<OdysseyPatch_ShuttleFood>Пешки могут брать еду, лекарства и наркотики из припаркованного челнока так же, как с вьючных животных</OdysseyPatch_ShuttleFood>
+	<OdysseyPatch_GravshipCutsceneOptions>Разрешить пропускать заставки гравикорабля клавишей Enter</OdysseyPatch_GravshipCutsceneOptions>
+	<OdysseyPatch_FlickSwitchesAfterLanding>После посадки гравикорабля электропостройки с ожидающим переключением питания переходят в ошибочное состояние</OdysseyPatch_FlickSwitchesAfterLanding>
+	<OdysseyPatch_DeathrestingPawnsTuckedInAfterLanding>После посадки гравикорабля пешки в смертосне ошибочно выпадают из кроватей</OdysseyPatch_DeathrestingPawnsTuckedInAfterLanding>
+	<OdysseyPatch_BiomeDangerWarningSuppressed>Отключить предупреждения при поселении на орбите или в «опасных» биомах</OdysseyPatch_BiomeDangerWarningSuppressed>
+	<OdysseyPatch_OutfitStandsIgnoreStoredThingsBeauty>Игнорировать уродство предметов на стойках для одежды (положительная красота учитывается)</OdysseyPatch_OutfitStandsIgnoreStoredThingsBeauty>
+	<OdysseyPatch_FishingMishapsLessIntrusive>Менее навязчивые уведомления о неудачной рыбалке</OdysseyPatch_FishingMishapsLessIntrusive>
+	<OdysseyPatch_ShuttleSavingError>Сохранение игры с ещё не использованным челноком вызывает ошибку</OdysseyPatch_ShuttleSavingError>
+	<OdysseyPatch_ShuttleBlockedByLess>Челнок можно припарковать в любом месте, где допустим чертёж нового челнока</OdysseyPatch_ShuttleBlockedByLess>
+	<OdysseyPatch_StatuesDontHaveHeadgear>Разрешить скрывать головные уборы у статуй</OdysseyPatch_StatuesDontHaveHeadgear>
+	<OdysseyPatch_StatueConsistency>При перезагрузке статуи могут ошибочно получать другие доминантные гены</OdysseyPatch_StatueConsistency>
+	<OdysseyPatch_FilthMultiplierFixForSubstructure>Множитель загрязнения подконструкции ошибочно перекрывает множитель пола сверху</OdysseyPatch_FilthMultiplierFixForSubstructure>
+	<OdysseyPatch_ShowRemainingSubstructureCapacity>Показывать оставшуюся ёмкость подконструкции в панели осмотра гравидвигателя</OdysseyPatch_ShowRemainingSubstructureCapacity>
+	<OdysseyPatch_GravshipShieldGeneratorRadiusDisplay>Показывать радиус генератора щита гравикорабля при размещении даже в недопустимых местах</OdysseyPatch_GravshipShieldGeneratorRadiusDisplay>
+	<OdysseyPatch_VacuumIntensityRoomStat>Показывать интенсивность вакуума в характеристиках комнаты</OdysseyPatch_VacuumIntensityRoomStat>
+	<OdysseyPatch_GravshipBuildRadiusSeparate>Подсвечивать радиус строительства выбранного компонента гравикорабля</OdysseyPatch_GravshipBuildRadiusSeparate>
+	<OdysseyPatch_BugFix>Исправление ошибки</OdysseyPatch_BugFix>
+	<OdysseyPatch_RestartRequired>(требуется перезапуск)</OdysseyPatch_RestartRequired>
+	<OdysseyPatch_BodyType>Телосложение: {0}</OdysseyPatch_BodyType>
+	<OdysseyPatch_BodyTypeDesc>Нажмите, чтобы изменить модель этой стойки для одежды на другой тип телосложения.</OdysseyPatch_BodyTypeDesc>
+	<OdysseyPatch_FishingZoneCopyDesc>Скопировать настройки этой зоны рыбалки в буфер обмена для вставки в другую зону.</OdysseyPatch_FishingZoneCopyDesc>
+	<OdysseyPatch_FishingZonePasteDesc>Перезаписать настройки этой зоны рыбалки ранее скопированными из буфера обмена.</OdysseyPatch_FishingZonePasteDesc>
+	<OdysseyPatch_FullSearch>Полный поиск</OdysseyPatch_FullSearch>
+	<OdysseyPatch_InitializingSearchSet>Инициализация набора поиска</OdysseyPatch_InitializingSearchSet>
+	<OdysseyPatch_Always>Всегда</OdysseyPatch_Always>
+	<OdysseyPatch_WhenSelected>При выборе</OdysseyPatch_WhenSelected>
+	<OdysseyPatch_Never>Никогда</OdysseyPatch_Never>
+	<OdysseyPatch_AllowGrabbingSupplies>Разрешить брать припасы</OdysseyPatch_AllowGrabbingSupplies>
+	<OdysseyPatch_AllowGrabbingSuppliesDesc>Если включено, пешки могут свободно брать еду, лекарства и наркотики из этого челнока по мере необходимости.</OdysseyPatch_AllowGrabbingSuppliesDesc>
+	<OdysseyPatch_ShowHeadgear>Показывать головной убор</OdysseyPatch_ShowHeadgear>
+	<OdysseyPatch_Remaining>осталось</OdysseyPatch_Remaining>
+	<OdysseyPatch_Fixes>Исправления ошибок</OdysseyPatch_Fixes>
+	<OdysseyPatch_OptionsHelp>При новой установке необязательные изменения по умолчанию отключены. Перезапустите RimWorld после изменения настроек, требующих перезапуска.</OdysseyPatch_OptionsHelp>
+	<OdysseyPatch_FixesOnly>Отключить все необязательные изменения</OdysseyPatch_FixesOnly>
+</LanguageData>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<VacuumIntensity.label>интенсивность вакуума</VacuumIntensity.label>
+	<VacuumIntensity.scoreStages.0.label>отсутствует</VacuumIntensity.scoreStages.0.label>
+	<VacuumIntensity.scoreStages.1.label>небольшая</VacuumIntensity.scoreStages.1.label>
+	<VacuumIntensity.scoreStages.2.label>значительная</VacuumIntensity.scoreStages.2.label>
+	<VacuumIntensity.scoreStages.3.label>полная</VacuumIntensity.scoreStages.3.label>
+</LanguageData>

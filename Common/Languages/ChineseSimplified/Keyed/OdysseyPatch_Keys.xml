@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<OdysseyPatch_SpaceTravel>太空旅行</OdysseyPatch_SpaceTravel>
+	<OdysseyPatch_Fishing>钓鱼</OdysseyPatch_Fishing>
+	<OdysseyPatch_OutfitStands>服装架与雕像</OdysseyPatch_OutfitStands>
+	<OdysseyPatch_Misc>杂项</OdysseyPatch_Misc>
+	<OdysseyPatch_OutfitStandGroupsInBills>允许在配方中从服装架分组查找材料或运送成品</OdysseyPatch_OutfitStandGroupsInBills>
+	<OdysseyPatch_OutfitStandBodyType>可配置服装架的体型</OdysseyPatch_OutfitStandBodyType>
+	<OdysseyPatch_FishingZoneCopy>允许复制和粘贴钓鱼区设置</OdysseyPatch_FishingZoneCopy>
+	<OdysseyPatch_AllowRemovingItemsFromOutfitStand>默认允许从服装架上移除物品</OdysseyPatch_AllowRemovingItemsFromOutfitStand>
+	<OdysseyPatch_WorldSearchEmptyTiles>允许完全世界搜索以检索所有世界地块</OdysseyPatch_WorldSearchEmptyTiles>
+	<OdysseyPatch_SubstructureOverlayOptions>允许始终显示下层结构叠加层</OdysseyPatch_SubstructureOverlayOptions>
+	<OdysseyPatch_FloorsBlockedByHulls>地板可错误地建造在重力飞船船体下方</OdysseyPatch_FloorsBlockedByHulls>
+	<OdysseyPatch_FishingInterruptions>防止角色钓鱼直到饥饿或力竭</OdysseyPatch_FishingInterruptions>
+	<OdysseyPatch_SilhouettesHiddenByGravshipLanding>重力飞船过场动画期间角色高亮点错误显示</OdysseyPatch_SilhouettesHiddenByGravshipLanding>
+	<OdysseyPatch_AllowRemovingItemsFromOutfitStandAfterEquipping>命令角色装备服装时不再禁用从服装架移除物品</OdysseyPatch_AllowRemovingItemsFromOutfitStandAfterEquipping>
+	<OdysseyPatch_ShuttleFood>角色可以像从驮兽身上一样从停放的穿梭机中拿取食物、药品和药物</OdysseyPatch_ShuttleFood>
+	<OdysseyPatch_GravshipCutsceneOptions>允许按 Enter 键跳过重力飞船过场动画</OdysseyPatch_GravshipCutsceneOptions>
+	<OdysseyPatch_FlickSwitchesAfterLanding>重力飞船降落后，此前被标记为切换电源的电力建筑会进入错误状态</OdysseyPatch_FlickSwitchesAfterLanding>
+	<OdysseyPatch_DeathrestingPawnsTuckedInAfterLanding>重力飞船降落后，死眠中的角色会被错误弹出床铺</OdysseyPatch_DeathrestingPawnsTuckedInAfterLanding>
+	<OdysseyPatch_BiomeDangerWarningSuppressed>禁用在轨道或“危险”生态群落定居时的警告</OdysseyPatch_BiomeDangerWarningSuppressed>
+	<OdysseyPatch_OutfitStandsIgnoreStoredThingsBeauty>忽略服装架上存放物品的负面美观度（正面美观度仍生效）</OdysseyPatch_OutfitStandsIgnoreStoredThingsBeauty>
+	<OdysseyPatch_FishingMishapsLessIntrusive>降低负面钓鱼结果通知的干扰性</OdysseyPatch_FishingMishapsLessIntrusive>
+	<OdysseyPatch_ShuttleSavingError>在存在尚未使用过的穿梭机时保存会导致错误</OdysseyPatch_ShuttleSavingError>
+	<OdysseyPatch_ShuttleBlockedByLess>只要能放置新穿梭机蓝图的位置即可停放穿梭机</OdysseyPatch_ShuttleBlockedByLess>
+	<OdysseyPatch_StatuesDontHaveHeadgear>允许隐藏雕像的头饰</OdysseyPatch_StatuesDontHaveHeadgear>
+	<OdysseyPatch_StatueConsistency>雕像重新加载时可能会错误使用不同的显性基因</OdysseyPatch_StatueConsistency>
+	<OdysseyPatch_FilthMultiplierFixForSubstructure>下层结构的污垢倍率错误地覆盖了上方地板的污垢倍率</OdysseyPatch_FilthMultiplierFixForSubstructure>
+	<OdysseyPatch_ShowRemainingSubstructureCapacity>在重力引擎检查面板中显示剩余的下层结构容量</OdysseyPatch_ShowRemainingSubstructureCapacity>
+	<OdysseyPatch_GravshipShieldGeneratorRadiusDisplay>即使在无效位置放置重力飞船护盾发生器时也显示其半径</OdysseyPatch_GravshipShieldGeneratorRadiusDisplay>
+	<OdysseyPatch_VacuumIntensityRoomStat>在房间属性面板中显示真空强度</OdysseyPatch_VacuumIntensityRoomStat>
+	<OdysseyPatch_GravshipBuildRadiusSeparate>高亮显示所选重力飞船组件的建造半径</OdysseyPatch_GravshipBuildRadiusSeparate>
+	<OdysseyPatch_BugFix>漏洞修复</OdysseyPatch_BugFix>
+	<OdysseyPatch_RestartRequired>（需要重启）</OdysseyPatch_RestartRequired>
+	<OdysseyPatch_BodyType>体型：{0}</OdysseyPatch_BodyType>
+	<OdysseyPatch_BodyTypeDesc>点击以将此服装架的模型更改为其他体型。</OdysseyPatch_BodyTypeDesc>
+	<OdysseyPatch_FishingZoneCopyDesc>将此钓鱼区的设置复制到剪贴板，以便粘贴到其他钓鱼区。</OdysseyPatch_FishingZoneCopyDesc>
+	<OdysseyPatch_FishingZonePasteDesc>使用此前复制到剪贴板的设置覆盖此钓鱼区的设置。</OdysseyPatch_FishingZonePasteDesc>
+	<OdysseyPatch_FullSearch>完全搜索</OdysseyPatch_FullSearch>
+	<OdysseyPatch_InitializingSearchSet>正在初始化搜索集</OdysseyPatch_InitializingSearchSet>
+	<OdysseyPatch_Always>始终</OdysseyPatch_Always>
+	<OdysseyPatch_WhenSelected>选中时</OdysseyPatch_WhenSelected>
+	<OdysseyPatch_Never>从不</OdysseyPatch_Never>
+	<OdysseyPatch_AllowGrabbingSupplies>允许拿取补给</OdysseyPatch_AllowGrabbingSupplies>
+	<OdysseyPatch_AllowGrabbingSuppliesDesc>启用后，角色可根据需要自由从此穿梭机中拿取食物、药品和药物。</OdysseyPatch_AllowGrabbingSuppliesDesc>
+	<OdysseyPatch_ShowHeadgear>显示头饰</OdysseyPatch_ShowHeadgear>
+	<OdysseyPatch_Remaining>剩余</OdysseyPatch_Remaining>
+	<OdysseyPatch_Fixes>漏洞修复</OdysseyPatch_Fixes>
+	<OdysseyPatch_OptionsHelp>新安装时可选改动默认处于禁用状态。更改标记为需要重启的选项后，请重启 RimWorld。</OdysseyPatch_OptionsHelp>
+	<OdysseyPatch_FixesOnly>禁用所有可选改动</OdysseyPatch_FixesOnly>
+</LanguageData>
